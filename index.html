@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
-<meta name="mcc-build" content="2026-12-02T14:35+01:00" />
+<meta name="mcc-build" content="2026-12-03T09:05+01:00" />
 <title>Marcel · AI Command Center</title>
 <style>
   :root {
@@ -178,11 +178,11 @@
     height: 100%;
     border-radius: 99px;
   }
-  .bar .ip { background: var(--info); width: 42.1%; }
-  .bar .pr { background: #9db7d4; width: 0%; }
-  .bar .bl { background: var(--danger); width: 21.1%; }
-  .bar .pp { background: var(--warn); width: 5.3%; }
-  .bar .bk { background: #3f3f46; width: 31.5%; }
+  .bar .ip { background: var(--info); width: 40%; }
+  .bar .pr { background: #9db7d4; width: 5%; }
+  .bar .bl { background: var(--danger); width: 20%; }
+  .bar .pp { background: var(--warn); width: 5%; }
+  .bar .bk { background: #3f3f46; width: 30%; }
   .legend {
     display: flex;
     flex-wrap: wrap;
@@ -853,14 +853,14 @@
         <span class="chip"><i></i>Miro</span>
         <span class="chip"><i></i>Cursor</span>
       </nav>
-      <time class="stamp">2 Dez 2026 · 14:35 Berlin</time>
+      <time class="stamp">3 Dez 2026 · 09:05 Berlin</time>
       <button type="button" class="logout-btn" id="btn-logout" title="Sitzung beenden">Abmelden</button>
     </header>
 
     <p class="notice">Tagesfokus oben. Todos aus Meetings werden automatisch übernommen. Jira/Mails bleiben bis abgehakt. Notiz-Pads + Fälligkeit (Heute/Woche) lokal gespeichert.</p>
 
     <section class="kpis" aria-label="Kennzahlen">
-      <div class="kpi info"><b>19</b><span>Offene Jira-Issues</span></div>
+      <div class="kpi info"><b>20</b><span>Offene Jira-Issues</span></div>
       <div class="kpi"><b>8</b><span>In Progress</span></div>
       <div class="kpi danger"><b>4</b><span>Blocked</span></div>
       <div class="kpi warn"><b id="kpi-open">6</b><span>Offene Todos</span></div>
@@ -868,11 +868,11 @@
 
     <section class="panel stack">
       <h2>Jira workload</h2>
-      <p class="sub">assignee = currentUser(), unresolved · 19 von 19 · letzter Abruf 2 Dez 2026 · 14:35 Berlin</p>
+      <p class="sub">assignee = currentUser(), unresolved · 20 von 20 · letzter Abruf 3 Dez 2026 · 09:05 Berlin</p>
       <div class="bar" aria-hidden="true"><i class="ip"></i><i class="pr"></i><i class="bl"></i><i class="pp"></i><i class="bk"></i></div>
       <div class="legend">
         <span><i class="l-ip"></i>In Progress 8</span>
-        <span><i class="l-pr"></i>Review 0</span>
+        <span><i class="l-pr"></i>Review 1</span>
         <span><i class="l-bl"></i>Blocked 4</span>
         <span><i class="l-pp"></i>Prioritised 1</span>
         <span><i class="l-bk"></i>Backlog 6</span>
@@ -900,13 +900,13 @@
           <div class="focus-stat danger"><b id="stat-jira-bl">–</b><span>Blocked Jira</span></div>
           <div class="focus-stat"><b id="stat-jira-open">–</b><span>Offene Jira</span></div>
         </div>
-        <p class="sub" id="today-hint">Heute keine weiteren Termine. Donnerstag Allianz 09:00, SharePoint-Dokumente 10:30, Company Update 14:30, Solution-Factory-Planning 16:30. Freitag Strenger Datenabgleich 10:30, SLF repo freeze 14:00, Allianz Prototype-Review 15:00, danach Tickets und Wochenplanung.</p>
+        <p class="sub" id="today-hint">Heute Allianz 09:00, SharePoint-Dokumente 10:30, Company Update 14:30, Solution-Factory-Planning 16:30. Freitag Datenabgleich 10:30, Strenger Follow-up 12:00, SLF repo freeze 14:00, Allianz Prototype-Review 15:00, danach Tickets und Wochenplanung. Montag Wüstenrot-Standup 09:00, Sync 10:00, DACH weekly 11:00.</p>
       </section>
     </section>
 
     <section class="panel">
                 <h2>Nächste Termine</h2>
-                        <p class="sub">Google Calendar · 3 Dez bis 4 Dez · Mittagsblöcke ausgeblendet · vergangene Termine von heute ausgeblendet</p>
+                        <p class="sub">Google Calendar · 3 Dez bis 7 Dez · Mittagsblöcke ausgeblendet · vergangene Termine von heute ausgeblendet</p>
         <table>
           <thead><tr><th>Wann</th><th>Termin</th><th></th></tr></thead>
           <tbody>
@@ -936,6 +936,11 @@
               <td><a class="join" href="https://teams.microsoft.com/meet/341312357586338" target="_blank" rel="noopener">Join</a></td>
             </tr>
             <tr>
+              <td class="when">Fr 4 Dez · 12:00</td>
+              <td>Strenger · Follow-up</td>
+              <td><a class="join" href="https://meet.google.com/cyh-wsyy-fim" target="_blank" rel="noopener">Join</a></td>
+            </tr>
+            <tr>
               <td class="when">Fr 4 Dez · 14:00</td>
               <td>SLF repo freeze</td>
               <td></td>
@@ -954,6 +959,36 @@
               <td class="when">Fr 4 Dez · 16:30</td>
               <td>Planning next Week</td>
               <td></td>
+            </tr>
+            <tr>
+              <td class="when">Mo 7 Dez · 09:00</td>
+              <td>Wüstenrot Standup</td>
+              <td><a class="join" href="https://meet.google.com/ezt-wwqu-usb" target="_blank" rel="noopener">Join</a></td>
+            </tr>
+            <tr>
+              <td class="when">Mo 7 Dez · 10:00</td>
+              <td>Weekly Sync Barbara/Jasser/Marcel</td>
+              <td><a class="join" href="https://meet.google.com/vac-nhhj-sst" target="_blank" rel="noopener">Join</a></td>
+            </tr>
+            <tr>
+              <td class="when">Mo 7 Dez · 11:00</td>
+              <td>DACH weekly</td>
+              <td><a class="join" href="https://meet.google.com/fho-dzfd-idx" target="_blank" rel="noopener">Join</a></td>
+            </tr>
+            <tr>
+              <td class="when">Mo 7 Dez · 13:30</td>
+              <td>Bi-weekly PH:Wüstenrot</td>
+              <td><a class="join" href="https://teams.microsoft.com/meet/378517800433142" target="_blank" rel="noopener">Join</a></td>
+            </tr>
+            <tr>
+              <td class="when">Mo 7 Dez · 15:30</td>
+              <td>Strenger · Review</td>
+              <td><a class="join" href="https://teams.microsoft.com/meet/363738779993821" target="_blank" rel="noopener">Join</a></td>
+            </tr>
+            <tr>
+              <td class="when">Mo 7 Dez · 16:00</td>
+              <td>Product Weekly</td>
+              <td><a class="join" href="https://meet.google.com/uca-sqgo-upb" target="_blank" rel="noopener">Join</a></td>
             </tr>
           </tbody>
         </table>
@@ -1185,6 +1220,12 @@
       <table class="jira-table">
         <thead><tr><th></th><th>Key</th><th>Status</th><th>Summary</th></tr></thead>
         <tbody>
+                    <tr class="jira-row" data-id="j:SLF-2044" data-key="SLF-2044" data-summary="Strenger · Onboarding check" data-status-class="pr">
+            <td><input class="jira-check" type="checkbox" aria-label="SLF-2044 erledigt" /></td>
+            <td><a class="key" href="https://pricehubble.atlassian.net/browse/SLF-2044" target="_blank" rel="noopener">SLF-2044</a></td>
+            <td><span class="status pr">Stakeholders review</span></td>
+            <td>Strenger · Onboarding check</td>
+          </tr>
                     <tr class="jira-row" data-id="j:SLF-1888" data-key="SLF-1888" data-summary="Release of Wuestenrot V4" data-status-class="ip">
             <td><input class="jira-check" type="checkbox" aria-label="SLF-1888 erledigt" /></td>
             <td><a class="key" href="https://pricehubble.atlassian.net/browse/SLF-1888" target="_blank" rel="noopener">SLF-1888</a></td>
@@ -1313,6 +1354,30 @@
           <button type="button" id="btn-mail-clear-done">Erledigte Mails löschen</button>
         </div>
         <div class="mail" id="mail-list">
+          <article class="mail-item" data-id="e:1a2373b73036c67f" data-title="Anja · Empfehlungslinks" data-meta="Wüstenrot · Mi 2 15:49" data-url="https://mail.google.com/mail/?authuser=marcel.kraemer.riedesel@pricehubble.com#all/1a2373b73036c67f">
+            <label class="check"><input type="checkbox" aria-label="Erledigt" /></label>
+            <div class="mail-body">
+              <h3>Anja · Empfehlungslinks</h3>
+              <p>Wüstenrot · Mi 2 15:49</p>
+            </div>
+            <a class="open" href="https://mail.google.com/mail/?authuser=marcel.kraemer.riedesel@pricehubble.com#all/1a2373b73036c67f" target="_blank" rel="noopener">In Gmail öffnen</a>
+          </article>
+          <article class="mail-item" data-id="e:1a23706b32469747" data-title="Barbara · technische Klärung" data-meta="Allianz · Mi 2 14:51" data-url="https://mail.google.com/mail/?authuser=marcel.kraemer.riedesel@pricehubble.com#all/1a23706b32469747">
+            <label class="check"><input type="checkbox" aria-label="Erledigt" /></label>
+            <div class="mail-body">
+              <h3>Barbara · technische Klärung</h3>
+              <p>Allianz · Mi 2 14:51</p>
+            </div>
+            <a class="open" href="https://mail.google.com/mail/?authuser=marcel.kraemer.riedesel@pricehubble.com#all/1a23706b32469747" target="_blank" rel="noopener">In Gmail öffnen</a>
+          </article>
+          <article class="mail-item" data-id="e:1a2370073e3dca97" data-title="Anja · Einlagen" data-meta="Wüstenrot · Mi 2 14:45" data-url="https://mail.google.com/mail/?authuser=marcel.kraemer.riedesel@pricehubble.com#all/1a2370073e3dca97">
+            <label class="check"><input type="checkbox" aria-label="Erledigt" /></label>
+            <div class="mail-body">
+              <h3>Anja · Einlagen</h3>
+              <p>Wüstenrot · Mi 2 14:45</p>
+            </div>
+            <a class="open" href="https://mail.google.com/mail/?authuser=marcel.kraemer.riedesel@pricehubble.com#all/1a2370073e3dca97" target="_blank" rel="noopener">In Gmail öffnen</a>
+          </article>
           <article class="mail-item" data-id="e:1a236947eb27ad4c" data-title="Salomé · Datenabgleich" data-meta="Strenger · Mi 2 12:46" data-url="https://mail.google.com/mail/?authuser=marcel.kraemer.riedesel@pricehubble.com#all/1a236947eb27ad4c">
             <label class="check"><input type="checkbox" aria-label="Erledigt" /></label>
             <div class="mail-body">
@@ -1328,30 +1393,6 @@
               <p>Wüstenrot · Di 1 15:17</p>
             </div>
             <a class="open" href="https://mail.google.com/mail/?authuser=marcel.kraemer.riedesel@pricehubble.com#all/1a231f793652ae4b" target="_blank" rel="noopener">In Gmail öffnen</a>
-          </article>
-          <article class="mail-item" data-id="e:1a231ed1e1625b28" data-title="Ahmet · SharePoint" data-meta="Strenger · Di 1 15:04" data-url="https://mail.google.com/mail/?authuser=marcel.kraemer.riedesel@pricehubble.com#all/1a231ed1e1625b28">
-            <label class="check"><input type="checkbox" aria-label="Erledigt" /></label>
-            <div class="mail-body">
-              <h3>Ahmet · SharePoint</h3>
-              <p>Strenger · Di 1 15:04</p>
-            </div>
-            <a class="open" href="https://mail.google.com/mail/?authuser=marcel.kraemer.riedesel@pricehubble.com#all/1a231ed1e1625b28" target="_blank" rel="noopener">In Gmail öffnen</a>
-          </article>
-          <article class="mail-item" data-id="e:1a231b7ec95e24fc" data-title="Sandra · Energieeffizienz" data-meta="Wüstenrot · Di 1 14:07" data-url="https://mail.google.com/mail/?authuser=marcel.kraemer.riedesel@pricehubble.com#all/1a231b7ec95e24fc">
-            <label class="check"><input type="checkbox" aria-label="Erledigt" /></label>
-            <div class="mail-body">
-              <h3>Sandra · Energieeffizienz</h3>
-              <p>Wüstenrot · Di 1 14:07</p>
-            </div>
-            <a class="open" href="https://mail.google.com/mail/?authuser=marcel.kraemer.riedesel@pricehubble.com#all/1a231b7ec95e24fc" target="_blank" rel="noopener">In Gmail öffnen</a>
-          </article>
-          <article class="mail-item" data-id="e:1a230f06705bd06e" data-title="Anja · ADP-Logins" data-meta="Wüstenrot · Di 1 10:29" data-url="https://mail.google.com/mail/?authuser=marcel.kraemer.riedesel@pricehubble.com#all/1a230f06705bd06e">
-            <label class="check"><input type="checkbox" aria-label="Erledigt" /></label>
-            <div class="mail-body">
-              <h3>Anja · ADP-Logins</h3>
-              <p>Wüstenrot · Di 1 10:29</p>
-            </div>
-            <a class="open" href="https://mail.google.com/mail/?authuser=marcel.kraemer.riedesel@pricehubble.com#all/1a230f06705bd06e" target="_blank" rel="noopener">In Gmail öffnen</a>
           </article>
         </div>
       </section>
@@ -1375,7 +1416,7 @@
 
         <section class="panel">
           <h2>Confluence · frisch</h2>
-                    <p class="sub">von dir mitbearbeitet · letzte 7 Tage · letzter Abruf 2 Dez 2026 · 14:35 Berlin</p>
+                    <p class="sub">von dir mitbearbeitet · letzte 7 Tage · letzter Abruf 3 Dez 2026 · 09:05 Berlin</p>
           <table>
             <thead><tr><th>Space</th><th>Seite</th><th></th></tr></thead>
             <tbody>
@@ -1415,6 +1456,8 @@
             <thead><tr><th>Wann</th><th>Hinweis</th></tr></thead>
             <tbody>
               <tr><td class="when">Mi 2 · 14:11</td><td>Jake · Webhook-Setup</td></tr>
+              <tr><td class="when">Mi 2 · 13:30</td><td>Mihail · Formular</td></tr>
+              <tr><td class="when">Mi 2 · 11:09</td><td>Charles · Sprint-Review</td></tr>
               <tr><td class="when">Mi 2 · 10:11</td><td>Alessandro · Agentendaten</td></tr>
               <tr><td class="when">Di 1 · 13:03</td><td>Mihail · Subdomain</td></tr>
               <tr><td class="when">Mo 30 · 17:19</td><td>Ovidiu · API-Doku</td></tr>
@@ -1496,7 +1539,7 @@
     </section>
 
     <footer class="note">
-      Snapshot aus Cursor Cloud Agent für Marcel Krämer-Riedesel · Stempel 2 Dez 2026 · 14:35 Berlin.
+      Snapshot aus Cursor Cloud Agent für Marcel Krämer-Riedesel · Stempel 3 Dez 2026 · 09:05 Berlin.
       Todos/Notizen/Mails: localStorage. Zugang: Passwort-Gate (Client-seitig, Sitzung pro Tab).
       Live: <a href="https://marcelkraemerriedesel-pixel.github.io/ai-command-center/" target="_blank" rel="noopener">marcelkraemerriedesel-pixel.github.io/ai-command-center</a>
     </footer>
