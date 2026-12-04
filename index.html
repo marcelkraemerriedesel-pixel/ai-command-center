@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
-<meta name="mcc-build" content="2026-12-03T14:31+01:00" />
+<meta name="mcc-build" content="2026-12-04T09:04+01:00" />
 <title>Marcel · AI Command Center</title>
 <style>
   :root {
@@ -178,11 +178,11 @@
     height: 100%;
     border-radius: 99px;
   }
-  .bar .ip { background: var(--info); width: 40%; }
-  .bar .pr { background: #9db7d4; width: 5%; }
-  .bar .bl { background: var(--danger); width: 20%; }
-  .bar .pp { background: var(--warn); width: 5%; }
-  .bar .bk { background: #3f3f46; width: 30%; }
+  .bar .ip { background: var(--info); width: 42.1%; }
+  .bar .pr { background: #9db7d4; width: 0%; }
+  .bar .bl { background: var(--danger); width: 21.1%; }
+  .bar .pp { background: var(--warn); width: 5.3%; }
+  .bar .bk { background: #3f3f46; width: 31.5%; }
   .legend {
     display: flex;
     flex-wrap: wrap;
@@ -853,14 +853,14 @@
         <span class="chip"><i></i>Miro</span>
         <span class="chip"><i></i>Cursor</span>
       </nav>
-      <time class="stamp">3 Dez 2026 · 14:31 Berlin</time>
+      <time class="stamp">4 Dez 2026 · 09:04 Berlin</time>
       <button type="button" class="logout-btn" id="btn-logout" title="Sitzung beenden">Abmelden</button>
     </header>
 
     <p class="notice">Tagesfokus oben. Todos aus Meetings werden automatisch übernommen. Jira/Mails bleiben bis abgehakt. Notiz-Pads + Fälligkeit (Heute/Woche) lokal gespeichert.</p>
 
     <section class="kpis" aria-label="Kennzahlen">
-      <div class="kpi info"><b>20</b><span>Offene Jira-Issues</span></div>
+      <div class="kpi info"><b>19</b><span>Offene Jira-Issues</span></div>
       <div class="kpi"><b>8</b><span>In Progress</span></div>
       <div class="kpi danger"><b>4</b><span>Blocked</span></div>
       <div class="kpi warn"><b id="kpi-open">6</b><span>Offene Todos</span></div>
@@ -868,11 +868,11 @@
 
     <section class="panel stack">
       <h2>Jira workload</h2>
-      <p class="sub">assignee = currentUser(), unresolved · 20 von 20 · letzter Abruf 3 Dez 2026 · 14:31 Berlin</p>
+      <p class="sub">assignee = currentUser(), unresolved · 19 von 19 · letzter Abruf 4 Dez 2026 · 09:04 Berlin</p>
       <div class="bar" aria-hidden="true"><i class="ip"></i><i class="pr"></i><i class="bl"></i><i class="pp"></i><i class="bk"></i></div>
       <div class="legend">
         <span><i class="l-ip"></i>In Progress 8</span>
-        <span><i class="l-pr"></i>Review 1</span>
+        <span><i class="l-pr"></i>Review 0</span>
         <span><i class="l-bl"></i>Blocked 4</span>
         <span><i class="l-pp"></i>Prioritised 1</span>
         <span><i class="l-bk"></i>Backlog 6</span>
@@ -883,8 +883,8 @@
       <section class="panel">
         <h2>Heute <em>Nächste Termine</em></h2>
                         <ul class="today-list" id="today-cal">
-          <li><span class="when">Do 3 Dez · 14:30</span><span>PriceHubble Company Update</span></li>
-          <li><span class="when">Do 3 Dez · 16:30</span><span>Solution Factory · Planning</span></li>
+          <li><span class="when">Fr 4 Dez · 10:30</span><span>Strenger · Datenabgleich</span></li>
+          <li><span class="when">Fr 4 Dez · 12:00</span><span>Strenger · Follow-up</span></li>
         </ul>
       </section>
       <section class="panel">
@@ -899,26 +899,16 @@
           <div class="focus-stat danger"><b id="stat-jira-bl">–</b><span>Blocked Jira</span></div>
           <div class="focus-stat"><b id="stat-jira-open">–</b><span>Offene Jira</span></div>
         </div>
-        <p class="sub" id="today-hint">Heute noch Company Update 14:30 und Solution-Factory-Planning 16:30. Freitag Datenabgleich 10:30, Strenger Follow-up 12:00, SLF repo freeze 14:00, Allianz Prototype-Review 15:00, danach Tickets und Wochenplanung. Montag Wüstenrot-Standup 09:00, Sync 10:00, DACH weekly 11:00.</p>
+        <p class="sub" id="today-hint">Heute Datenabgleich 10:30, Strenger Follow-up 12:00, SLF repo freeze 14:00, Allianz Prototype-Review 15:00, danach Tickets und Wochenplanung. Montag Wüstenrot-Standup 09:00, Sync 10:00, DACH weekly 11:00. Dienstag Allianz bi-weekly 09:00, Strenger-Standup 10:30, PH x Wüstenrot 11:30.</p>
       </section>
     </section>
 
     <section class="panel">
                 <h2>Nächste Termine</h2>
-                        <p class="sub">Google Calendar · 3 Dez bis 7 Dez · Mittagsblöcke ausgeblendet · vergangene Termine von heute ausgeblendet</p>
+                        <p class="sub">Google Calendar · 4 Dez bis 8 Dez · Mittagsblöcke ausgeblendet · vergangene Termine von heute ausgeblendet</p>
         <table>
           <thead><tr><th>Wann</th><th>Termin</th><th></th></tr></thead>
           <tbody>
-            <tr>
-              <td class="when">Do 3 Dez · 14:30</td>
-              <td>PriceHubble Company Update</td>
-              <td><a class="join" href="https://meet.google.com/ykm-xnmw-wby" target="_blank" rel="noopener">Join</a></td>
-            </tr>
-            <tr>
-              <td class="when">Do 3 Dez · 16:30</td>
-              <td>Solution Factory · Planning</td>
-              <td><a class="join" href="https://meet.google.com/fjs-tfeg-ppb" target="_blank" rel="noopener">Join</a></td>
-            </tr>
             <tr>
               <td class="when">Fr 4 Dez · 10:30</td>
               <td>Strenger · Datenabgleich</td>
@@ -971,13 +961,38 @@
             </tr>
             <tr>
               <td class="when">Mo 7 Dez · 15:30</td>
-              <td>Strenger · Review</td>
+              <td>Strenger · Update &amp; Review</td>
               <td><a class="join" href="https://teams.microsoft.com/meet/363738779993821" target="_blank" rel="noopener">Join</a></td>
             </tr>
             <tr>
               <td class="when">Mo 7 Dez · 16:00</td>
               <td>Product Weekly</td>
               <td><a class="join" href="https://meet.google.com/uca-sqgo-upb" target="_blank" rel="noopener">Join</a></td>
+            </tr>
+            <tr>
+              <td class="when">Di 8 Dez · 09:00</td>
+              <td>Allianz bi-weekly</td>
+              <td><a class="join" href="https://meet.google.com/qgv-qcwj-fpk" target="_blank" rel="noopener">Join</a></td>
+            </tr>
+            <tr>
+              <td class="when">Di 8 Dez · 10:30</td>
+              <td>Strenger Standup</td>
+              <td><a class="join" href="https://meet.google.com/hxh-viud-irh" target="_blank" rel="noopener">Join</a></td>
+            </tr>
+            <tr>
+              <td class="when">Di 8 Dez · 11:30</td>
+              <td>PH x Wüstenrot</td>
+              <td><a class="join" href="https://teams.microsoft.com/meet/346048990681659" target="_blank" rel="noopener">Join</a></td>
+            </tr>
+            <tr>
+              <td class="when">Di 8 Dez · 13:00</td>
+              <td>Weekly Sync SC DACH</td>
+              <td><a class="join" href="https://meet.google.com/dxj-ynte-fhy" target="_blank" rel="noopener">Join</a></td>
+            </tr>
+            <tr>
+              <td class="when">Di 8 Dez · 16:30</td>
+              <td>Solution Factory × SmartApps</td>
+              <td><a class="join" href="https://meet.google.com/qht-ztrp-fvr" target="_blank" rel="noopener">Join</a></td>
             </tr>
           </tbody>
         </table>
@@ -1209,11 +1224,11 @@
       <table class="jira-table">
         <thead><tr><th></th><th>Key</th><th>Status</th><th>Summary</th></tr></thead>
         <tbody>
-                    <tr class="jira-row" data-id="j:SLF-2044" data-key="SLF-2044" data-summary="Strenger · Onboarding check" data-status-class="pr">
-            <td><input class="jira-check" type="checkbox" aria-label="SLF-2044 erledigt" /></td>
-            <td><a class="key" href="https://pricehubble.atlassian.net/browse/SLF-2044" target="_blank" rel="noopener">SLF-2044</a></td>
-            <td><span class="status pr">Stakeholders review</span></td>
-            <td>Strenger · Onboarding check</td>
+                    <tr class="jira-row" data-id="j:SLF-2088" data-key="SLF-2088" data-summary="Allianz · property photo replaces dossier image" data-status-class="pp">
+            <td><input class="jira-check" type="checkbox" aria-label="SLF-2088 erledigt" /></td>
+            <td><a class="key" href="https://pricehubble.atlassian.net/browse/SLF-2088" target="_blank" rel="noopener">SLF-2088</a></td>
+            <td><span class="status pp">Prioritised</span></td>
+            <td>Allianz · property photo replaces dossier image</td>
           </tr>
                     <tr class="jira-row" data-id="j:SLF-1888" data-key="SLF-1888" data-summary="Release of Wuestenrot V4" data-status-class="ip">
             <td><input class="jira-check" type="checkbox" aria-label="SLF-1888 erledigt" /></td>
@@ -1232,12 +1247,6 @@
             <td><a class="key" href="https://pricehubble.atlassian.net/browse/SLF-1932" target="_blank" rel="noopener">SLF-1932</a></td>
             <td><span class="status bl">Blocked internally</span></td>
             <td>Strenger · scatter charts etc</td>
-          </tr>
-                    <tr class="jira-row" data-id="j:SLF-2088" data-key="SLF-2088" data-summary="Allianz · property photo replaces dossier image" data-status-class="pp">
-            <td><input class="jira-check" type="checkbox" aria-label="SLF-2088 erledigt" /></td>
-            <td><a class="key" href="https://pricehubble.atlassian.net/browse/SLF-2088" target="_blank" rel="noopener">SLF-2088</a></td>
-            <td><span class="status pp">Prioritised</span></td>
-            <td>Allianz · property photo replaces dossier image</td>
           </tr>
                     <tr class="jira-row" data-id="j:SLF-585" data-key="SLF-585" data-summary="Allianz · insurance ownership portal" data-status-class="ip">
             <td><input class="jira-check" type="checkbox" aria-label="SLF-585 erledigt" /></td>
@@ -1343,6 +1352,14 @@
           <button type="button" id="btn-mail-clear-done">Erledigte Mails löschen</button>
         </div>
         <div class="mail" id="mail-list">
+          <article class="mail-item" data-id="e:1a24012e310e342d" data-title="Barbara · technische Klärung" data-meta="Allianz · Fr 4 09:01" data-url="https://mail.google.com/mail/?authuser=marcel.kraemer.riedesel@pricehubble.com#all/1a24012e310e342d">
+            <label class="check"><input type="checkbox" aria-label="Erledigt" /></label>
+            <div class="mail-body">
+              <h3>Barbara · technische Klärung</h3>
+              <p>Allianz · Fr 4 09:01</p>
+            </div>
+            <a class="open" href="https://mail.google.com/mail/?authuser=marcel.kraemer.riedesel@pricehubble.com#all/1a24012e310e342d" target="_blank" rel="noopener">In Gmail öffnen</a>
+          </article>
           <article class="mail-item" data-id="e:1a23b4afd28d836d" data-title="Jasser · Kooperations-Agenturen" data-meta="Allianz · Do 3 10:44" data-url="https://mail.google.com/mail/?authuser=marcel.kraemer.riedesel@pricehubble.com#all/1a23b4afd28d836d">
             <label class="check"><input type="checkbox" aria-label="Erledigt" /></label>
             <div class="mail-body">
@@ -1367,14 +1384,6 @@
             </div>
             <a class="open" href="https://mail.google.com/mail/?authuser=marcel.kraemer.riedesel@pricehubble.com#all/1a2373b73036c67f" target="_blank" rel="noopener">In Gmail öffnen</a>
           </article>
-          <article class="mail-item" data-id="e:1a23706b32469747" data-title="Barbara · technische Klärung" data-meta="Allianz · Mi 2 14:51" data-url="https://mail.google.com/mail/?authuser=marcel.kraemer.riedesel@pricehubble.com#all/1a23706b32469747">
-            <label class="check"><input type="checkbox" aria-label="Erledigt" /></label>
-            <div class="mail-body">
-              <h3>Barbara · technische Klärung</h3>
-              <p>Allianz · Mi 2 14:51</p>
-            </div>
-            <a class="open" href="https://mail.google.com/mail/?authuser=marcel.kraemer.riedesel@pricehubble.com#all/1a23706b32469747" target="_blank" rel="noopener">In Gmail öffnen</a>
-          </article>
           <article class="mail-item" data-id="e:1a2370073e3dca97" data-title="Anja · Einlagen" data-meta="Wüstenrot · Mi 2 14:45" data-url="https://mail.google.com/mail/?authuser=marcel.kraemer.riedesel@pricehubble.com#all/1a2370073e3dca97">
             <label class="check"><input type="checkbox" aria-label="Erledigt" /></label>
             <div class="mail-body">
@@ -1393,19 +1402,19 @@
           <table>
             <thead><tr><th>Wann</th><th>Meeting</th></tr></thead>
                                     <tbody>
+              <tr><td class="when">Do 3 Dez · 16:30</td><td>Solution Factory · Planning</td></tr>
+              <tr><td class="when">Do 3 Dez · 14:30</td><td>PriceHubble Company Update</td></tr>
               <tr><td class="when">Do 3 Dez · 12:18</td><td>Energieeffizienz · Immobiliendetails</td></tr>
               <tr><td class="when">Do 3 Dez · 10:30</td><td>Strenger · SharePoint-Dokumente</td></tr>
               <tr><td class="when">Do 3 Dez · 09:00</td><td>Allianz bi-weekly</td></tr>
               <tr><td class="when">Mi 2 Dez · 13:30</td><td>Bi-weekly PH:Wüstenrot</td></tr>
-              <tr><td class="when">Mi 2 Dez · 11:00</td><td>Marcel x Charles weekly sync</td></tr>
-              <tr><td class="when">Mi 2 Dez · 10:00</td><td>Strenger · neue Anforderungen</td></tr>
             </tbody>
           </table>
         </section>
 
         <section class="panel">
           <h2>Confluence · frisch</h2>
-                    <p class="sub">von dir mitbearbeitet · letzte 7 Tage · letzter Abruf 3 Dez 2026 · 14:31 Berlin</p>
+                    <p class="sub">von dir mitbearbeitet · letzte 7 Tage · letzter Abruf 4 Dez 2026 · 09:04 Berlin</p>
           <table>
             <thead><tr><th>Space</th><th>Seite</th><th></th></tr></thead>
             <tbody>
@@ -1512,7 +1521,7 @@
     </section>
 
     <footer class="note">
-      Snapshot aus Cursor Cloud Agent für Marcel Krämer-Riedesel · Stempel 3 Dez 2026 · 14:31 Berlin.
+      Snapshot aus Cursor Cloud Agent für Marcel Krämer-Riedesel · Stempel 4 Dez 2026 · 09:04 Berlin.
       Todos/Notizen/Mails: localStorage. Zugang: Passwort-Gate (Client-seitig, Sitzung pro Tab).
       Live: <a href="https://marcelkraemerriedesel-pixel.github.io/ai-command-center/" target="_blank" rel="noopener">marcelkraemerriedesel-pixel.github.io/ai-command-center</a>
     </footer>
