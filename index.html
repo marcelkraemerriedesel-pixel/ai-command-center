@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
-<meta name="mcc-build" content="2026-12-16T10:35+01:00" />
+<meta name="mcc-build" content="2026-12-16T10:50+01:00" />
 <title>Marcel · AI Command Center</title>
 <style>
   :root {
@@ -821,6 +821,9 @@
   }
   .todo-board .todo-note input:focus { outline: none; border-color: var(--line-strong); }
   body.hide-done li.todo.done.noting { display: block !important; opacity: 1; }
+  body.todo-open li.todo.done { display: none; }
+  body.todo-open li.todo.done.noting { display: block !important; opacity: 1; }
+  body.todo-archive #todo-board li.todo:not(.done) { display: none; }
   @media (max-width: 1100px) {
     .todo-board { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   }
@@ -831,7 +834,7 @@
   }
 </style>
 </head>
-<body class="locked">
+<body class="locked todo-open">
 
   <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
     <div class="gate-card">
@@ -859,7 +862,7 @@
         <span class="chip"><i></i>Miro</span>
         <span class="chip"><i></i>Cursor</span>
       </nav>
-      <time class="stamp">16 Dez 2026 · 10:35 Berlin</time>
+      <time class="stamp">16 Dez 2026 · 10:50 Berlin</time>
       <button type="button" class="logout-btn" id="btn-logout" title="Sitzung beenden">Abmelden</button>
     </header>
 
@@ -874,7 +877,7 @@
 
     <section class="panel stack">
       <h2>Jira workload</h2>
-      <p class="sub">assignee = currentUser(), unresolved · 19 von 19 · letzter Abruf 16 Dez 2026 · 10:35 Berlin</p>
+      <p class="sub">assignee = currentUser(), unresolved · 19 von 19 · letzter Abruf 16 Dez 2026 · 10:50 Berlin</p>
       <div class="bar" aria-hidden="true"><i class="ip"></i><i class="pr"></i><i class="bl"></i><i class="pp"></i><i class="bk"></i></div>
       <div class="legend">
         <span><i class="l-ip"></i>In Progress 8</span>
@@ -887,7 +890,7 @@
 
     <section class="panel stack" id="client-epics">
       <h2>Projekt-Epics</h2>
-      <p class="sub">Allianz (SLF und SAT), Strenger, Wüstenrot · Epic-Status · letzter Abruf 16 Dez 2026 · 10:35 Berlin</p>
+      <p class="sub">Allianz (SLF und SAT), Strenger, Wüstenrot · Epic-Status · letzter Abruf 16 Dez 2026 · 10:50 Berlin</p>
       <div class="epic-grid">
         <div class="epic-col">
           <h3>Allianz</h3>
@@ -1065,11 +1068,11 @@
         <div class="todo-head">
           <div>
             <h2>Todos</h2>
-            <p class="sub" style="margin-bottom:0">Eine Spalte pro Kunde · bleibt lokal, bis abgehakt</p>
+            <p class="sub" style="margin-bottom:0">Eine Spalte pro Kunde · Abgehakte liegen im Archiv</p>
           </div>
           <div class="tools">
             <span class="persist-chip">lokal gespeichert</span>
-            <button type="button" id="btn-toggle-done" aria-pressed="false">Erledigte ausblenden</button>
+            <button type="button" id="btn-toggle-done" aria-pressed="false">Archiv</button>
             <button type="button" id="btn-clear-done">Erledigte löschen</button>
           </div>
         </div>
@@ -1541,7 +1544,7 @@
 
         <section class="panel">
           <h2>Confluence · frisch</h2>
-                    <p class="sub">von dir mitbearbeitet · letzte 7 Tage · letzter Abruf 16 Dez 2026 · 10:35 Berlin</p>
+                    <p class="sub">von dir mitbearbeitet · letzte 7 Tage · letzter Abruf 16 Dez 2026 · 10:50 Berlin</p>
           <table>
             <thead><tr><th>Space</th><th>Seite</th><th></th></tr></thead>
             <tbody>
@@ -1628,7 +1631,7 @@
     </section>
 
     <footer class="note">
-      Snapshot aus Cursor Cloud Agent für Marcel Krämer-Riedesel · Stempel 16 Dez 2026 · 10:35 Berlin.
+      Snapshot aus Cursor Cloud Agent für Marcel Krämer-Riedesel · Stempel 16 Dez 2026 · 10:50 Berlin.
       Todos/Notizen/Mails: localStorage. Zugang: Passwort-Gate (Client-seitig, Sitzung pro Tab).
       Live: <a href="https://marcelkraemerriedesel-pixel.github.io/ai-command-center/" target="_blank" rel="noopener">marcelkraemerriedesel-pixel.github.io/ai-command-center</a>
     </footer>
@@ -1944,6 +1947,7 @@
     });
     applyDueFilter();
     updateKpi();
+    syncArchiveBtn();
   }
 
   function applyDueFilter() {
@@ -1961,11 +1965,12 @@
       var n = 0;
       col.querySelectorAll('li.todo').forEach(function (li) {
         if (li.getAttribute('data-dup') === '1') return;
-        if (li.classList.contains('done') && hideDone) return;
         if (li.hidden) return;
+        var isDone = li.classList.contains('done');
+        if (archiveOn ? !isDone : isDone) return;
         if (dueFilter === 'heute' && li.getAttribute('data-due') !== 'heute') return;
         if (dueFilter === 'woche' && li.getAttribute('data-due') !== 'heute' && li.getAttribute('data-due') !== 'woche') return;
-        if (!li.classList.contains('done')) n++;
+        n++;
       });
       var badge = col.querySelector('[data-count]');
       if (badge) badge.textContent = String(n);
@@ -1986,21 +1991,25 @@
     });
   }
 
-  function updateKpi() {
-    var open = 0;
+  function countTodos(wantDone) {
     var seen = {};
+    var n = 0;
     document.querySelectorAll('#todo-board li.todo').forEach(function (li) {
       var id = li.getAttribute('data-id') || '';
-      if (seen[id]) return;
+      if (!id || seen[id] || li.getAttribute('data-dup') === '1') return;
       seen[id] = 1;
-      if (li.getAttribute('data-dup') === '1' || li.style.display === 'none') return;
-      if (li.hidden) return;
-      if (dueFilter === 'heute' && li.getAttribute('data-due') !== 'heute') return;
-      if (dueFilter === 'woche' && li.getAttribute('data-due') !== 'heute' && li.getAttribute('data-due') !== 'woche') return;
-      if (!li.classList.contains('done')) open++;
+      if (!!done[id] !== wantDone) return;
+      n++;
     });
+    return n;
+  }
+
+  function updateKpi() {
+    var open = countTodos(false);
     var el = document.getElementById('kpi-open');
     if (el) el.textContent = String(open);
+    var st = document.getElementById('stat-todos');
+    if (st) st.textContent = String(open);
   }
 
   function doneRecord(id) {
@@ -2037,7 +2046,7 @@
       input.addEventListener('blur', function () {
         if (!li.classList.contains('noting')) return;
         li.classList.remove('noting');
-        if (hideDone) applyFilter();
+        if (!archiveOn) applyFilter();
       });
     }
     var input = slot.querySelector('input');
@@ -2280,20 +2289,20 @@
 
 
   var btnHide = document.getElementById('btn-toggle-done');
-  function syncHideBtn() {
-    document.body.classList.toggle('hide-done', hideDone);
-    if (btnHide) {
-      btnHide.setAttribute('aria-pressed', hideDone ? 'true' : 'false');
-      btnHide.textContent = hideDone ? 'Erledigte einblenden' : 'Erledigte ausblenden';
-    }
+  var archiveOn = false;
+  function syncArchiveBtn() {
+    document.body.classList.toggle('todo-open', !archiveOn);
+    document.body.classList.toggle('todo-archive', archiveOn);
+    if (!btnHide) return;
+    btnHide.setAttribute('aria-pressed', archiveOn ? 'true' : 'false');
+    var n = countTodos(true);
+    btnHide.textContent = archiveOn ? 'Archiv schließen' : ('Archiv' + (n ? ' (' + n + ')' : ''));
   }
   if (btnHide) {
     btnHide.addEventListener('click', function () {
-      hideDone = !hideDone;
-      save(KEY_HIDE, hideDone);
-      syncHideBtn();
-      renderFilters();
-      applyFilter();
+      archiveOn = !archiveOn;
+      syncArchiveBtn();
+      applyDueFilter();
     });
   }
 
@@ -2495,10 +2504,7 @@
         });
       }
     }
-    var openTodos = 0;
-    document.querySelectorAll('#snap-todos li.todo').forEach(function (li) { if (!li.classList.contains('done')) openTodos++; });
-    mine.forEach(function (item) { if (!done[item.id]) openTodos++; });
-    var st = document.getElementById('stat-todos'); if (st) st.textContent = String(openTodos);
+    updateKpi();
     var sm = document.getElementById('stat-mails'); if (sm) sm.textContent = String((mailOpen && mailOpen.length) || 0);
     var jOpen = 0, jBl = 0;
     document.querySelectorAll('tr.jira-row').forEach(function (tr) {
@@ -2508,7 +2514,6 @@
     });
     var sj = document.getElementById('stat-jira-open'); if (sj) sj.textContent = String(jOpen);
     var sb = document.getElementById('stat-jira-bl'); if (sb) sb.textContent = String(jBl);
-    var kpi = document.getElementById('kpi-open'); if (kpi) kpi.textContent = String(openTodos);
   }
 
   function renderPads() {
@@ -2663,7 +2668,7 @@
   layoutTodoBoard();
   renderMiroPins();
   wireJira();
-  syncHideBtn();
+  syncArchiveBtn();
   renderFilters();
   applyFilter();
   renderToday();
