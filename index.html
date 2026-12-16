@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
-<meta name="mcc-build" content="2026-12-16T10:00+01:00" />
+<meta name="mcc-build" content="2026-12-16T10:10+01:00" />
 <title>Marcel · AI Command Center</title>
 <style>
   :root {
@@ -258,6 +258,12 @@
   .status.pr { background: rgba(245, 193, 108, 0.12); color: var(--warn); }
   .status.pp { background: rgba(245, 193, 108, 0.12); color: var(--warn); }
   .status.bl { background: rgba(255, 122, 144, 0.12); color: var(--danger); }
+  .status.done { background: transparent; color: var(--faint); }
+  .epic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .epic-col h3 { margin: 0 0 2px; font-size: 13px; font-weight: 600; }
+  .epic-row { display: grid; gap: 4px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .epic-name { font-size: 13.5px; line-height: 1.35; }
+  .epic-meta { margin: 0; color: var(--muted); font-size: 12px; }
   ul.actions { list-style: none; margin: 0; padding: 0 0 6px; }
   ul.actions li {
     display: grid;
@@ -336,7 +342,7 @@
   @media (max-width: 860px) {
     .top { flex-wrap: wrap; }
     .stamp { margin-left: 0; }
-    .kpis, .split, .split.even { grid-template-columns: 1fr; }
+    .kpis, .split, .split.even, .epic-grid { grid-template-columns: 1fr; }
   }
 
   .todo-head {
@@ -853,7 +859,7 @@
         <span class="chip"><i></i>Miro</span>
         <span class="chip"><i></i>Cursor</span>
       </nav>
-      <time class="stamp">16 Dez 2026 · 10:00 Berlin</time>
+      <time class="stamp">16 Dez 2026 · 10:10 Berlin</time>
       <button type="button" class="logout-btn" id="btn-logout" title="Sitzung beenden">Abmelden</button>
     </header>
 
@@ -868,7 +874,7 @@
 
     <section class="panel stack">
       <h2>Jira workload</h2>
-      <p class="sub">assignee = currentUser(), unresolved · 19 von 19 · letzter Abruf 16 Dez 2026 · 10:00 Berlin</p>
+      <p class="sub">assignee = currentUser(), unresolved · 19 von 19 · letzter Abruf 16 Dez 2026 · 10:10 Berlin</p>
       <div class="bar" aria-hidden="true"><i class="ip"></i><i class="pr"></i><i class="bl"></i><i class="pp"></i><i class="bk"></i></div>
       <div class="legend">
         <span><i class="l-ip"></i>In Progress 8</span>
@@ -876,6 +882,67 @@
         <span><i class="l-bl"></i>Blocked 4</span>
         <span><i class="l-pp"></i>Prioritised 1</span>
         <span><i class="l-bk"></i>Backlog 6</span>
+      </div>
+    </section>
+
+    <section class="panel stack" id="client-epics">
+      <h2>Projekt-Epics</h2>
+      <p class="sub">Allianz, Strenger, Wüstenrot · Epic-Status und offene Tickets darunter · letzter Abruf 16 Dez 2026 · 10:10 Berlin</p>
+      <div class="epic-grid">
+        <div class="epic-col">
+          <h3>Allianz</h3>
+          <div class="epic-row">
+            <div><a class="key" href="https://pricehubble.atlassian.net/browse/SLF-585" target="_blank" rel="noopener">SLF-585</a> <span class="status ip">In Progress</span></div>
+            <div class="epic-name">Insurance ownership portal</div>
+            <p class="epic-meta">1 offen: Prioritised</p>
+          </div>
+        </div>
+        <div class="epic-col">
+          <h3>Strenger</h3>
+          <div class="epic-row">
+            <div><a class="key" href="https://pricehubble.atlassian.net/browse/SLF-1691" target="_blank" rel="noopener">SLF-1691</a> <span class="status ip">In Progress</span></div>
+            <div class="epic-name">Investor portal activation</div>
+            <p class="epic-meta">4 offen: 2 Backlog, 1 Blocked internally, 1 Stakeholders review</p>
+          </div>
+        </div>
+        <div class="epic-col">
+          <h3>Wüstenrot</h3>
+          <div class="epic-row">
+            <div><a class="key" href="https://pricehubble.atlassian.net/browse/SLF-1888" target="_blank" rel="noopener">SLF-1888</a> <span class="status ip">In Progress</span></div>
+            <div class="epic-name">Release V4</div>
+            <p class="epic-meta">keine offenen Tickets</p>
+          </div>
+          <div class="epic-row">
+            <div><a class="key" href="https://pricehubble.atlassian.net/browse/SLF-1943" target="_blank" rel="noopener">SLF-1943</a> <span class="status ip">In Progress</span></div>
+            <div class="epic-name">Release V4.1 Signal Communication</div>
+            <p class="epic-meta">3 offen: Backlog</p>
+          </div>
+          <div class="epic-row">
+            <div><a class="key" href="https://pricehubble.atlassian.net/browse/SLF-1944" target="_blank" rel="noopener">SLF-1944</a> <span class="status ip">In Progress</span></div>
+            <div class="epic-name">Release V5</div>
+            <p class="epic-meta">5 offen: 3 Backlog, 2 Internal QA</p>
+          </div>
+          <div class="epic-row">
+            <div><a class="key" href="https://pricehubble.atlassian.net/browse/SLF-2134" target="_blank" rel="noopener">SLF-2134</a> <span class="status">Backlog</span></div>
+            <div class="epic-name">Deposit signals</div>
+            <p class="epic-meta">5 offen: Backlog</p>
+          </div>
+          <div class="epic-row">
+            <div><a class="key" href="https://pricehubble.atlassian.net/browse/SLF-1584" target="_blank" rel="noopener">SLF-1584</a> <span class="status ip">In Progress</span></div>
+            <div class="epic-name">W&amp;W follow up</div>
+            <p class="epic-meta">9 offen: 5 Blocked internally, 2 In Progress, 2 Backlog</p>
+          </div>
+          <div class="epic-row">
+            <div><a class="key" href="https://pricehubble.atlassian.net/browse/SLF-1766" target="_blank" rel="noopener">SLF-1766</a> <span class="status">Backlog</span></div>
+            <div class="epic-name">V2 Break down</div>
+            <p class="epic-meta">keine offenen Tickets</p>
+          </div>
+          <div class="epic-row">
+            <div><a class="key" href="https://pricehubble.atlassian.net/browse/SLF-1754" target="_blank" rel="noopener">SLF-1754</a> <span class="status done">Done</span></div>
+            <div class="epic-name">Release V3</div>
+            <p class="epic-meta">erledigt</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1429,7 +1496,7 @@
 
         <section class="panel">
           <h2>Confluence · frisch</h2>
-                    <p class="sub">von dir mitbearbeitet · letzte 7 Tage · letzter Abruf 16 Dez 2026 · 10:00 Berlin</p>
+                    <p class="sub">von dir mitbearbeitet · letzte 7 Tage · letzter Abruf 16 Dez 2026 · 10:10 Berlin</p>
           <table>
             <thead><tr><th>Space</th><th>Seite</th><th></th></tr></thead>
             <tbody>
@@ -1516,7 +1583,7 @@
     </section>
 
     <footer class="note">
-      Snapshot aus Cursor Cloud Agent für Marcel Krämer-Riedesel · Stempel 16 Dez 2026 · 10:00 Berlin.
+      Snapshot aus Cursor Cloud Agent für Marcel Krämer-Riedesel · Stempel 16 Dez 2026 · 10:10 Berlin.
       Todos/Notizen/Mails: localStorage. Zugang: Passwort-Gate (Client-seitig, Sitzung pro Tab).
       Live: <a href="https://marcelkraemerriedesel-pixel.github.io/ai-command-center/" target="_blank" rel="noopener">marcelkraemerriedesel-pixel.github.io/ai-command-center</a>
     </footer>
